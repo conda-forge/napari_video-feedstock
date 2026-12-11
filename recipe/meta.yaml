@@ -1,5 +1,5 @@
 {% set name = "napari_video" %}
-{% set version = "0.2.13" %}
+{% set version = "0.3.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,32 +7,28 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/napari_video-{{ version }}.tar.gz
-  sha256: 0a81ea583d8562d5ed2226b323a77f7953a98aa1b2276213788352c18c16b29c
+  sha256: 6e540387d66545c41c000a6494b95cfe81af610a539ba1c6320b864e3a7bdd50
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
 requirements:
   host:
-    - flit-core
+    - flit-core >=3.11,<5
     - pip
     - python {{ python_min }}
   run:
-    - numpy
     - python >={{ python_min }}
-    - pyvideoreader
-    - napari-plugin-engine >=0.1.4
-    # adding dask-core due to unused import; remove in next release!
-    - dask-core
+    - daio >=1.3.1
 
 test:
   imports:
     - napari_video.napari_video
+    - daio.video
   commands:
-    - pip list
-    # - pip check
+    - pip check
   requires:
     - pip
     - python {{ python_min }}
